@@ -238,6 +238,9 @@ RamPartitionDxeInitialize(
 
     // Update the first low DDR region.
     if (RamPartitionEntries[i].Base == GENERIC_RAM_BASE) {
+      if (GENERIC_RAM_BASE + RamPartitionEntries[i].AvailableLength <=
+          MemoryDescriptorEx[0].Address)
+        continue;
       MemoryDescriptorEx[0].Length =
           RamPartitionEntries[i].AvailableLength + GENERIC_RAM_BASE - MemoryDescriptorEx[0].Address;
       SpiltAndAddRamPartitions(
