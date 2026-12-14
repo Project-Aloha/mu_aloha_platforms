@@ -19,7 +19,7 @@ regex==2026.6.28
 pygount==3.2.0
 pywin32==312; sys_platform == 'win32'
 setuptools==84.2.1
-poetry==2.5.2
+poetry==2.5.3
 fdt==0.3.3
 
 # Optional Levenshtein, used by build_uefi.py
